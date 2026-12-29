@@ -21,9 +21,9 @@
 module io.github.astrapisixtynine.gen.tree
 {
 	requires static lombok;
-	requires io.github.astrapisixtynine.design.patterns.visitor;
-	requires io.github.astrapisixtynine.tree.api;
-	requires io.github.astrapisixtynine.data.api;
+	requires transitive io.github.astrapisixtynine.design.patterns.visitor;
+	requires transitive io.github.astrapisixtynine.tree.api;
+	requires transitive io.github.astrapisixtynine.data.api;
 
 	exports io.github.astrapi69.gen.tree;
 	exports io.github.astrapi69.gen.tree.api;

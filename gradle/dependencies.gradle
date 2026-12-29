@@ -3,7 +3,9 @@ dependencies {
     annotationProcessor libs.bundles.annotation.processor
     compileOnly libs.bundles.compile.only
 
-    implementation libs.bundles.core.dependencies
+    // api: ITreeNode is an ITree and accepts a Visitor, IBaseTreeNode is a GenericIdentifiable, so a consumer
+    // compiles against all three (#22); module-info.java says the same with 'requires transitive'
+    api libs.bundles.core.dependencies
 
     testAnnotationProcessor libs.bundles.test.annotation.processor
     testCompileOnly libs.bundles.test.compile.only
