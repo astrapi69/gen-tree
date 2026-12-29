@@ -1,6 +1,28 @@
+// What a consumer that declares nothing but gen-tree compiles with: gen-tree and what it passes on (#22)
+configurations {
+    consumerCompileClasspath {
+        canBeConsumed = false
+        attributes {
+            attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.JAVA_API))
+            attribute(Category.CATEGORY_ATTRIBUTE, objects.named(Category, Category.LIBRARY))
+            attribute(LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE, objects.named(LibraryElements, LibraryElements.JAR))
+        }
+    }
+}
+
+dependencies {
+    consumerCompileClasspath project(':')
+}
+
 test {
     mustRunAfter(jar)
     useTestNG()
+    // ConsumerCompilesWithNothingButGenTreeTest compiles with it
+    def consumerClasspath = objects.fileCollection().from(configurations.consumerCompileClasspath)
+    inputs.files(consumerClasspath).withPropertyName('consumerCompileClasspath').withNormalizer(ClasspathNormalizer)
+    doFirst {
+        systemProperty 'consumer.compile.classpath', consumerClasspath.asPath
+    }
 }
 
 jacoco {

@@ -6,6 +6,9 @@ pitest {
     testPlugin = "testng"
     pitestVersion = libs.versions.pitest.version.get()
     targetClasses = ["io.github.astrapi69.gen.tree.*"]
+    // It compiles a consumer with the class path gradle/testing.gradle hands to the task test alone, and it
+    // runs no code of gen-tree, so it can kill no mutant (#22)
+    excludedTestClasses = ["io.github.astrapi69.gen.tree.consumer.*"]
     threads = 4
     // The mutator set, named so a reader of the score knows it. STRONGER adds to
     // DEFAULTS the mutators that force a condition to true and the switch mutator.
