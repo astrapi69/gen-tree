@@ -5,7 +5,7 @@ mutation score drops below the floor in `build.gradle`.
 
 | Setting | Value | Where |
 |---|---|---|
-| Tool | PIT 1.25.9, Gradle plugin `info.solidsoft.pitest` 1.19.0, `pitest-testng-plugin` 1.0.0 | `gradle/libs.versions.toml` |
+| Tool | PIT 1.31.1, Gradle plugin `info.solidsoft.pitest` 1.19.0, `pitest-testng-plugin` 1.0.0 | `gradle/libs.versions.toml` |
 | Mutator group | `STRONGER` | `gradle/mutation-testing.gradle` |
 | Scope | `io.github.astrapi69.gen.tree.*`, no excluded classes or methods | `gradle/mutation-testing.gradle` |
 | Floor | `mutationThreshold = 95` (PIT compares the rounded percentage) | `build.gradle` |
