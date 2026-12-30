@@ -1,8 +1,11 @@
 ## Change log
 ----------------------
 
-Version 12-SNAPSHOT
+Version 12
 -------------
+
+The children of a node keep their order when a tree is stored and rebuilt, and a consumer that declares gen-tree alone
+compiles against it. The version needs Java 25, which is why it is a new major version: the public API is the one of 11.1.2.
 
 CHANGED:
 
