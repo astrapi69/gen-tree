@@ -14,6 +14,7 @@ CHANGED:
 FIXED:
 
 - a consumer that declares gen-tree alone compiles against it (#22): visitor-pattern, tree-api and data-api, whose types stand in the API (ITreeNode is an ITree and accepts a Visitor, IBaseTreeNode is a GenericIdentifiable), were declared for the runtime only. They have the compile scope now, and the module requires them transitively. A consumer that declared them itself can drop the declaration
+- BaseTreeNodeTransformer#toTreeIdNode and #toKeyMap lost the order of the children: their ids were collected in a HashSet, so a tree stored through toKeyMap and rebuilt with getRoot came back with the children in the order of the hash codes, for small numbers the ascending one, wherever a child had been moved to. The ids are in a LinkedHashSet now, in the order of the children
 - ITreeNodeHandlerExtensions#getChildIndex (and ITreeNode#getChildIndex, which delegates to it): set the parent of the child it looked up to the given parent tree node, even when that node was not one of its children; a lookup such as root.getChildIndex(grandChild) re-pointed the grand child's parent at the root while its real parent still held it. The child is now only looked up
 
 Version 11.1.2
