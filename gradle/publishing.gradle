@@ -18,6 +18,10 @@ javadoc {
     if(JavaVersion.current().isJava9Compatible()) {
         options.addBooleanOption("html5", true)
     }
+    // The pages take their own words from the locale of the javadoc JVM, so the same commit gave another
+    // -javadoc.jar on a German machine. -locale alone is not enough, so the JVM's locale is pinned as well
+    options.locale = "en"
+    options.jFlags("-Duser.language=en", "-Duser.country=US")
 }
 
 publishing {

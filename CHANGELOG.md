@@ -16,6 +16,10 @@ CHANGED:
   9.8.3, spotless to 8.12.0, version-catalog-update to 1.1.3 and versions to 0.67.0 under its new id
   'io.github.ben-manes.versions'
 - each build compares the public API with the last release by japicmp, and a break within a major version fails it
+- two builds of the same commit give the same artifacts: the manifest no longer names the build time, the JDK's patch
+  level and the operating system, the javadoc pages are written in English whatever the locale of the machine, and
+  `.sdkmanrc` names the JDK the build and the workflows use. The local Maven repository is asked only with
+  `-PuseMavenLocal`, and the GitHub repository of jobj-contract-verifier no longer, since 5.2 is on Maven Central
 - PIT runs the STRONGER mutator group instead of DEFAULTS: 97.2 % (562 of 578 mutants), the floor stays at 95 %. The survivors are triaged in docs/MUTATION_TESTING.md
 
 FIXED:
