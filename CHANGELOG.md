@@ -1,17 +1,18 @@
 ## Change log
 ----------------------
 
-Version 11.1.3-SNAPSHOT
+Version 12-SNAPSHOT
 -------------
 
 CHANGED:
 
+- this version needs Java 25, which makes it a new major version; 11.1.2 is the last one for Java 21
 - publishing as in the rest of the family (#18): the Central Portal through the nmcp settings plugin, a release
   waiting for the maintainer (USER_MANAGED), the signing subkey through GPG_KEY_ID, a refused upload when only half
   of the key is set, and uploads only from CI, a release only from its RELEASE-* tag
 - update of gradle to new version 9.9.4
-- update of the dependencies data-api to 5.1 and tree-api to 2.2.1, and of the test dependencies test-object to 9.1
-  and testng to 7.13.0
+- update of the dependencies data-api to 5.1 and tree-api to 2.2.1, and of the test dependencies test-object to 9.1,
+  testng to 7.13.0 and silly-collection to 30.0
 - update of the build tools: lombok to 1.18.48, PIT to 1.31.1, jacoco to 0.8.16, and of the gradle plugins lombok to
   9.8.3, spotless to 8.12.0, version-catalog-update to 1.1.3 and versions to 0.67.0 under its new id
   'io.github.ben-manes.versions'
