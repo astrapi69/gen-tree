@@ -1,4 +1,11 @@
 tasks.register('tagRelease', Exec) {
     description = "Tags the current head with the project's version."
-    commandLine 'git', 'tag', '-a', "RELEASE-${project.version}", '-m', "New release in version ${project.version}"
+    // pushing a RELEASE-* tag runs publish.yml, so a tag names a release version
+    def taggedVersion = project.version.toString()
+    doFirst {
+        if (taggedVersion.endsWith("SNAPSHOT")) {
+            throw new GradleException("tagRelease refuses ${taggedVersion}: a release tag carries a release version")
+        }
+    }
+    commandLine 'git', 'tag', '-a', "RELEASE-${taggedVersion}", '-m', "New release in version ${taggedVersion}"
 }
