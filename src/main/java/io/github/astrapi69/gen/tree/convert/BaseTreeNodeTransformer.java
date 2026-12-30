@@ -96,7 +96,8 @@ public final class BaseTreeNodeTransformer
 	}
 
 	/**
-	 * Transforms the given {@link BaseTreeNode} object to a {@link TreeIdNode} object
+	 * Transforms the given {@link BaseTreeNode} object to a {@link TreeIdNode} object. The ids of
+	 * the children stand in the order of the children
 	 *
 	 * @param <T>
 	 *            the generic type of the value
@@ -113,7 +114,7 @@ public final class BaseTreeNodeTransformer
 			.parentId(baseTreeNode.hasParent() ? baseTreeNode.getParent().getId() : null)
 			.value(baseTreeNode.getValue()).displayValue(baseTreeNode.getDisplayValue())
 			.leaf(baseTreeNode.isLeaf()).childrenIds(baseTreeNode.getChildren().stream()
-				.map(BaseTreeNode::getId).collect(Collectors.toSet()))
+				.map(BaseTreeNode::getId).collect(Collectors.toCollection(LinkedHashSet::new)))
 			.build();
 	}
 

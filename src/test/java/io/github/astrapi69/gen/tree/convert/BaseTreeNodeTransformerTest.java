@@ -225,6 +225,28 @@ public class BaseTreeNodeTransformerTest
 	}
 
 	/**
+	 * The children of a node have an order, and it is not the order of their ids: a child that was
+	 * moved to another place keeps it on the way to the {@link TreeIdNode} objects and back
+	 */
+	@Test
+	public void testTheOrderOfTheChildrenIsKept()
+	{
+		BaseTreeNode<String, Long> parent = BaseTreeNode.<String, Long> builder().id(0L)
+			.value("parent").build();
+		List<Long> order = List.of(3L, 1L, 20L, 2L);
+		order.forEach(id -> parent.addChild(BaseTreeNode.<String, Long> builder().id(id)
+			.parent(parent).value("child " + id).build()));
+
+		TreeIdNode<String, Long> treeIdNode = BaseTreeNodeTransformer.toTreeIdNode(parent);
+		assertEquals(new ArrayList<>(treeIdNode.getChildrenIds()), order);
+
+		BaseTreeNode<String, Long> thereAndBack = BaseTreeNodeTransformer
+			.getRoot(BaseTreeNodeTransformer.toKeyMap(parent));
+		assertEquals(thereAndBack.getChildren().stream().map(BaseTreeNode::getId)
+			.collect(Collectors.toList()), order);
+	}
+
+	/**
 	 * Test method for {@link BaseTreeNodeTransformer#transform(Map)}
 	 */
 	@Test
