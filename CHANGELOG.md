@@ -20,6 +20,7 @@ CHANGED:
   level and the operating system, the javadoc pages are written in English whatever the locale of the machine, and
   `.sdkmanrc` names the JDK the build and the workflows use. The local Maven repository is asked only with
   `-PuseMavenLocal`, and the GitHub repository of jobj-contract-verifier no longer, since 5.2 is on Maven Central
+- tagRelease refuses a snapshot version, and the README names the steps of a release
 - PIT runs the STRONGER mutator group instead of DEFAULTS: 97.2 % (562 of 578 mutants), the floor stays at 95 %. The survivors are triaged in docs/MUTATION_TESTING.md
 
 FIXED:

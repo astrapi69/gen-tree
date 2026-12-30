@@ -111,16 +111,6 @@ mutation score of 95 % (`mutationThreshold` in `build.gradle`). It measured 97.2
 [docs/MUTATION_TESTING.md](docs/MUTATION_TESTING.md) has the numbers, how to run it, and the reason each of the 16
 surviving mutants survives.
 
-> Please support this project by simply putting a Github <!-- Place this tag where you want the button to render. -->
-<a class="github-button" href="https://github.com/astrapi69/gen-tree" data-icon="octicon-star" aria-label="Star astrapi69/gen-tree on GitHub">
-> Star ⭐</a>
->
-> Share this library with friends on Twitter and everywhere else you can
->
-> If you love this
->
-project [![donation](https://img.shields.io/badge/donate-❤-ff2244.svg)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GVBTWLRAZ7HB8)
-
 ## License
 
 The source code comes under the liberal MIT License, making gen-tree great for all types of
@@ -262,6 +252,26 @@ Release version numbers will be incremented in the following format:
 
 For detailed information on versioning you can visit
 the [wiki page](https://github.com/lightblueseas/mvn-parent-projects/wiki/Semantic-Versioning).
+
+## Releasing
+
+What a release consists of, in the order it is run:
+
+1. **One pull request** with the CHANGELOG entry and `projectVersion` without `-SNAPSHOT`, the build green on it and
+   `scripts/check-reproducible.sh` reporting the five artifacts identical. The build compares the public API with the
+   last release, which `apiBaselineVersion` in `gradle.properties` names.
+2. **The release gate** on the head of that pull request: the family's `library-gate.yml` in
+   [astrapi69/astrapi69](https://github.com/astrapi69/astrapi69), started by `workflow_dispatch`, once per consumer of
+   the family (swing-renderer, swing-tree-component, mystic-crypt-ui), each built and tested against the candidate.
+3. **Tag the merge commit** `RELEASE-X.Y` and push the tag. `./gradlew tagRelease` refuses a `-SNAPSHOT` version.
+   `publish.yml` uploads to the Central Portal, where the maintainer releases the deployment. A pushed tag is never
+   moved or deleted; a failed run is fixed on the branch and run again.
+4. **Verify on Central**: the pom, the jar and their `.asc`, and `gpg --verify` reporting the signing subkey.
+5. **`main` follows the release**: a fast-forward onto the tag where `main` is an ancestor,
+   `git push origin "RELEASE-X.Y^{}:main"`, else a merge of the tag; never a force push.
+6. **GitHub release** from the CHANGELOG entry, published after the verification.
+7. **Open the next cycle**: `projectVersion` to the next `-SNAPSHOT`, `apiBaselineVersion` to the release, and an
+   empty CHANGELOG heading.
 
 ## Want to Help and improve it? ###
 
