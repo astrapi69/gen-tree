@@ -15,6 +15,7 @@ CHANGED:
 - update of the build tools: lombok to 1.18.48, PIT to 1.31.1, jacoco to 0.8.16, and of the gradle plugins lombok to
   9.8.3, spotless to 8.12.0, version-catalog-update to 1.1.3 and versions to 0.67.0 under its new id
   'io.github.ben-manes.versions'
+- each build compares the public API with the last release by japicmp, and a break within a major version fails it
 - PIT runs the STRONGER mutator group instead of DEFAULTS: 97.2 % (562 of 578 mutants), the floor stays at 95 %. The survivors are triaged in docs/MUTATION_TESTING.md
 
 FIXED:
