@@ -1,8 +1,11 @@
 ## Change log
 ----------------------
 
-Version 12-SNAPSHOT
+Version 12
 -------------
+
+The children of a node keep their order when a tree is stored and rebuilt, and a consumer that declares gen-tree alone
+compiles against it. The version needs Java 25, which is why it is a new major version: the public API is the one of 11.1.2.
 
 CHANGED:
 
@@ -22,13 +25,13 @@ CHANGED:
   `.sdkmanrc` names the JDK the build and the workflows use. The local Maven repository is asked only with
   `-PuseMavenLocal`, and the GitHub repository of jobj-contract-verifier no longer, since 5.2 is on Maven Central
 - tagRelease refuses a snapshot version, and the README names the steps of a release
-- PIT runs the STRONGER mutator group instead of DEFAULTS: 97.2 % (562 of 578 mutants), the floor stays at 95 %. The survivors are triaged in docs/MUTATION_TESTING.md
+- CI runs PIT, with the STRONGER mutator group instead of DEFAULTS, and fails below 95 %: 97.2 % (562 of 578 mutants, PIT 1.31.1 on Java 25). The survivors are triaged in docs/MUTATION_TESTING.md
 
 FIXED:
 
 - a consumer that declares gen-tree alone compiles against it (#22): visitor-pattern, tree-api and data-api, whose types stand in the API (ITreeNode is an ITree and accepts a Visitor, IBaseTreeNode is a GenericIdentifiable), were declared for the runtime only. They have the compile scope now, and the module requires them transitively. A consumer that declared them itself can drop the declaration
 - BaseTreeNodeTransformer#toTreeIdNode and #toKeyMap lost the order of the children: their ids were collected in a HashSet, so a tree stored through toKeyMap and rebuilt with getRoot came back with the children in the order of the hash codes, for small numbers the ascending one, wherever a child had been moved to. The ids are in a LinkedHashSet now, in the order of the children
-- ITreeNodeHandlerExtensions#getChildIndex (and ITreeNode#getChildIndex, which delegates to it): set the parent of the child it looked up to the given parent tree node, even when that node was not one of its children; a lookup such as root.getChildIndex(grandChild) re-pointed the grand child's parent at the root while its real parent still held it. The child is now only looked up
+- ITreeNodeHandlerExtensions#getChildIndex (and ITreeNode#getChildIndex, which delegates to it): set the parent of the child it looked up to the given parent tree node, even when that node was not one of its children; a lookup such as root.getChildIndex(grandChild) re-pointed the grand child's parent at the root while its real parent still held it. The child is now only looked up. A TreeNode that equals a child in its value but does not have this parent is therefore no longer found: -1 instead of the child's index
 
 Version 11.1.2
 -------------

@@ -28,7 +28,9 @@ converts `mutations.xml` into `mutation-context.json`, kept as the artifact `mut
 ## Measured numbers
 
 Measured on 2026-10-17 with PIT 1.25.9 on Java 21, three runs of the same commit and one run each
-with 1 and 8 threads; every run gave the same status for every mutant.
+with 1 and 8 threads; every run gave the same status for every mutant. The run of 2026-12-30 with PIT
+1.31.1 on Java 25 counts the same: 562 of 578 mutants detected, none without coverage
+([52699815027](https://github.com/astrapi69/gen-tree/actions/runs/52699815027)).
 
 | Mutators | State | Mutants | Killed | Timed out | Survived | No coverage | Score | Strict score |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
